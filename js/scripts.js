@@ -67,3 +67,153 @@
   
   })(jQuery); // End of use strict
   
+  (function() {
+    var themeToggle = document.getElementById('themeToggle');
+    if (!themeToggle) {
+      return;
+    }
+
+  var STORAGE_KEY = 'portfolio-theme-preference-v2';
+    var themeIcon = themeToggle.querySelector('i');
+    var systemPreference = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var hasStoredPreference = false;
+
+    var getStoredTheme = function() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    };
+
+    var setStoredTheme = function(theme) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+        hasStoredPreference = true;
+      } catch (error) {
+        // localStorage no disponible, omitir persistencia
+      }
+    };
+
+    var updateToggleIcon = function(theme) {
+      if (!themeIcon) {
+        return;
+      }
+      themeIcon.classList.remove('fa-moon', 'fa-sun');
+      themeIcon.classList.add(theme === 'dark' ? 'fa-sun' : 'fa-moon');
+    };
+
+    var applyTheme = function(theme) {
+      document.body.setAttribute('data-theme', theme);
+      themeToggle.setAttribute('aria-pressed', theme === 'dark');
+      updateToggleIcon(theme);
+      var event;
+      try {
+        event = new CustomEvent('themeChange', { detail: theme });
+      } catch (error) {
+        event = document.createEvent('CustomEvent');
+        event.initCustomEvent('themeChange', false, false, theme);
+      }
+      document.dispatchEvent(event);
+    };
+
+    var storedTheme = getStoredTheme();
+    if (storedTheme) {
+      hasStoredPreference = true;
+    }
+    var initialTheme = storedTheme || 'light';
+    applyTheme(initialTheme);
+
+    themeToggle.addEventListener('click', function() {
+      var currentTheme = document.body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      var nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      setStoredTheme(nextTheme);
+    });
+
+    var syncSystemPreference = function(event) {
+      if (hasStoredPreference) {
+        return;
+      }
+      var prefersDark = event.matches ? 'dark' : 'light';
+      applyTheme(prefersDark);
+    };
+
+    if (systemPreference) {
+      if (typeof systemPreference.addEventListener === 'function') {
+        systemPreference.addEventListener('change', syncSystemPreference);
+      } else if (typeof systemPreference.addListener === 'function') {
+        systemPreference.addListener(syncSystemPreference);
+      }
+    }
+  })();
+
+  (function() {
+    var contactForm = document.getElementById('contactForm');
+    if (!contactForm) {
+      return;
+    }
+
+    var alertBox = document.getElementById('contactAlert');
+    var submitButton = contactForm.querySelector('button[type="submit"]');
+    var endpoint = 'https://formsubmit.co/ajax/GabrielChul@Outlook.com';
+
+    var showAlert = function(message, type) {
+      if (!alertBox) {
+        return;
+      }
+      alertBox.textContent = message;
+      alertBox.classList.remove('success', 'error', 'is-visible');
+      alertBox.classList.add(type === 'success' ? 'success' : 'error', 'is-visible');
+    };
+
+    contactForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      if (!submitButton) {
+        return;
+      }
+
+      var defaultLabel = submitButton.textContent;
+      if (window.location.protocol === 'file:') {
+        showAlert('FormSubmit solo funciona cuando la página se sirve por HTTP/HTTPS. Sube el sitio a GitHub Pages o utiliza un servidor local (por ejemplo, Live Server).', 'error');
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Enviando…';
+
+      if (alertBox) {
+        alertBox.classList.remove('success', 'error', 'is-visible');
+        alertBox.textContent = '';
+      }
+
+      var formData = new FormData(contactForm);
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json'
+        },
+        body: formData
+      }).then(function(response) {
+        if (!response.ok) {
+          throw new Error('Error en la respuesta de FormSubmit');
+        }
+        return response.json();
+      }).then(function() {
+        contactForm.reset();
+        submitButton.textContent = 'Enviado ✔';
+        showAlert('¡Gracias! Recibí tu mensaje y te responderé en menos de 24 horas.', 'success');
+      }).catch(function() {
+        showAlert('No se pudo enviar el formulario. Intenta nuevamente o escríbeme a GabrielChul@Outlook.com.', 'error');
+        submitButton.textContent = defaultLabel;
+      }).finally(function() {
+        setTimeout(function() {
+          submitButton.disabled = false;
+          submitButton.textContent = defaultLabel;
+        }, 1800);
+      });
+    });
+  })();
+  
