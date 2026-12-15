@@ -204,7 +204,7 @@
       }).then(function() {
         contactForm.reset();
         submitButton.textContent = 'Enviado ✔';
-        showAlert('¡Gracias! Recibí tu mensaje y te responderé en menos de 24 horas.', 'success');
+        showAlert('¡Gracias! Tu mensaje se envió correctamente. Revisaré lo que me compartiste.', 'success');
       }).catch(function() {
         showAlert('No se pudo enviar el formulario. Intenta nuevamente o escríbeme a GabrielChul@Outlook.com.', 'error');
         submitButton.textContent = defaultLabel;
