@@ -191,7 +191,121 @@ body[data-theme="dark"] #mainNav {
 }
 
 .portfolio-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.05 / 1;
+  object-fit: cover;
   border-radius: var(--radius-md);
+}
+
+.portfolio .portfolio-item .portfolio-label {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(3em + 2rem);
+  margin: 0;
+  padding: 1rem 0.75rem;
+}
+
+.portfolio .portfolio-project {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-elevated);
+  color: var(--color-on-surface);
+  font: inherit;
+  text-align: inherit;
+}
+
+.portfolio-project:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.portfolio-project:focus-visible .portfolio-item-caption {
+  opacity: 1;
+}
+
+.project-capture-caption {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.project-gallery {
+  overflow: hidden;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-md);
+  background-color: var(--color-elevated);
+}
+
+.project-gallery-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  background-color: var(--color-surface);
+}
+
+.project-gallery .project-capture-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(4.5em + 2rem);
+  margin-bottom: 0;
+}
+
+.project-gallery-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 1rem 1rem;
+}
+
+.project-gallery .project-gallery-indicators {
+  position: static;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.project-gallery .project-gallery-indicators button {
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-muted) 4px, transparent 5px);
+  opacity: 1;
+}
+
+.project-gallery .project-gallery-indicators .active {
+  background: radial-gradient(circle, var(--color-primary) 6px, transparent 7px);
+}
+
+.project-gallery-arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-muted);
+  border-radius: 50%;
+  background-color: var(--color-elevated);
+  color: var(--color-on-surface);
+  font-size: 1.5rem;
+}
+
+.project-gallery button:hover {
+  background-color: rgba(26, 188, 156, 0.12);
+}
+
+.project-gallery button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .highlight-section {

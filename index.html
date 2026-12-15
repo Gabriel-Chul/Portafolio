@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
@@ -143,22 +143,22 @@
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 mb-5 mb-lg-0">
-                    <div class="portfolio-item mx-auto" data-toggle="modal" data-target="#modalProjectSafe">
+                    <button class="portfolio-item portfolio-project mx-auto" type="button" data-toggle="modal" data-target="#modalProjectSivarsys" aria-label="Ver proyecto SivarSys: sitio web corporativo">
                         <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                             <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                         </div>
-                        <img class="img-fluid" src="assets/img/portfolio/safe.png" alt="Concepto de interfaz para bóveda digital" loading="lazy">
-                        <p class="portfolio-label">Concepto UI de seguridad</p>
-                    </div>
+                        <img class="img-fluid" src="assets/img/portfolio/sivarsys.jpg" alt="Página de inicio de SivarSys con sus servicios de software empresarial" width="1440" height="900" loading="lazy">
+                        <span class="portfolio-label d-block">SivarSys · Sitio web corporativo</span>
+                    </button>
                 </div>
                 <div class="col-md-6 col-lg-4">
-                    <div class="portfolio-item mx-auto" data-toggle="modal" data-target="#modalProjectSubmarine">
+                    <button class="portfolio-item portfolio-project mx-auto" type="button" data-toggle="modal" data-target="#modalProjectWorkspace" aria-label="Ver proyecto SivarSys Workspace: SivaTickets">
                         <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                             <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
                         </div>
-                        <img class="img-fluid" src="assets/img/portfolio/submarine.png" alt="Maqueta ilustrada de experiencia submarina" loading="lazy">
-                        <p class="portfolio-label">Storytelling interactivo</p>
-                    </div>
+                        <img class="img-fluid" src="assets/img/portfolio/workspace.jpg" alt="Panel general de SivaTickets con indicadores y seguimiento del soporte" width="1440" height="900" loading="lazy">
+                        <span class="portfolio-label d-block">SivarSys Workspace · SivaTickets</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -292,7 +292,7 @@
         </div>
     </div>
 
-    <div class="portfolio-modal modal fade" id="modalProjectSafe" tabindex="-1" role="dialog" aria-labelledby="modalProjectSafeLabel" aria-hidden="true">
+    <div class="portfolio-modal modal fade" id="modalProjectSivarsys" tabindex="-1" role="dialog" aria-labelledby="modalProjectSivarsysLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <button class="close" type="button" data-dismiss="modal" aria-label="Cerrar">
@@ -302,14 +302,59 @@
                     <div class="container">
                         <div class="row justify-content-center">
                             <div class="col-lg-8">
-                                <h2 class="portfolio-modal-title text-secondary mb-0" id="modalProjectSafeLabel">Concepto UI · Bóveda digital</h2>
+                                <h2 class="portfolio-modal-title text-secondary mb-0" id="modalProjectSivarsysLabel">SivarSys</h2>
                                 <div class="divider-custom">
                                     <div class="divider-custom-line"></div>
                                     <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
                                     <div class="divider-custom-line"></div>
                                 </div>
-                                <img class="img-fluid rounded mb-4" src="assets/img/portfolio/safe.png" alt="Concepto gráfico de bóveda digital" loading="lazy">
-                                <p class="mb-4">Exploración visual para un dashboard de seguridad: componentes modulares, iconografía personalizada y combinaciones cromáticas orientadas a confianza. Establece la guía de estilo usada para futuros módulos críticos.</p>
+                                <div class="project-gallery mb-4" role="region" aria-roledescription="carrusel" aria-label="Capturas del sitio web de SivarSys">
+                                    <div id="gallerySivarsys" class="carousel slide" data-interval="false" data-touch="true">
+                                        <div class="carousel-inner">
+                                            <div class="carousel-item active" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/sivarsys.jpg" alt="Página de inicio y presentación de SivarSys" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Inicio · Presentación de la empresa</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="2 de 4">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/sivarsys-servicios.jpg" alt="Servicios de desarrollo e integraciones de SivarSys" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Servicios · Desarrollo, integraciones y soporte</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="3 de 4">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/sivarsys-productos.jpg" alt="Catálogo de productos y soluciones de SivarSys" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Productos · Soluciones empresariales</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="4 de 4">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/sivarsys-contacto.jpg" alt="Sección de contacto de SivarSys" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Contacto · Canales de atención</figcaption>
+                                                </figure>
+                                            </div>
+                                        </div>
+                                        <div class="project-gallery-nav">
+                                            <button class="project-gallery-arrow" type="button" data-target="#gallerySivarsys" data-slide="prev" aria-label="Imagen anterior"><span aria-hidden="true">&#8592;</span></button>
+                                            <div class="carousel-indicators project-gallery-indicators">
+                                                <button type="button" data-target="#gallerySivarsys" data-slide-to="0" class="active" aria-label="Ver imagen 1: Inicio · Presentación de la empresa"></button>
+                                                <button type="button" data-target="#gallerySivarsys" data-slide-to="1" class="" aria-label="Ver imagen 2: Servicios · Desarrollo, integraciones y soporte"></button>
+                                                <button type="button" data-target="#gallerySivarsys" data-slide-to="2" class="" aria-label="Ver imagen 3: Productos · Soluciones empresariales"></button>
+                                                <button type="button" data-target="#gallerySivarsys" data-slide-to="3" class="" aria-label="Ver imagen 4: Contacto · Canales de atención"></button>
+                                            </div>
+                                            <button class="project-gallery-arrow" type="button" data-target="#gallerySivarsys" data-slide="next" aria-label="Imagen siguiente"><span aria-hidden="true">&#8594;</span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="mb-4">Página web corporativa que funciona como carta de presentación digital de una empresa. Da a conocer sus servicios y productos, comunica su propuesta de valor y facilita el contacto con clientes potenciales desde computadoras y dispositivos móviles.</p>
+                                <ul class="list-unstyled text-left mb-4 case-details">
+                                    <li><strong>Tecnologías:</strong> PHP, Laravel, Vue, TypeScript, Inertia y Tailwind CSS.</li>
+                                    <li><strong>Secciones:</strong> Servicios, productos, facturación electrónica, portafolio y contacto.</li>
+                                    <li><strong>Mi participación:</strong> Diseño y desarrollo del sitio web.</li>
+                                </ul>
+                                <p class="mb-4"><a class="btn btn-outline-primary" href="https://sivarsys.me/" target="_blank" rel="noopener noreferrer">Visitar sivarsys.me <i class="fas fa-external-link-alt ml-1" aria-hidden="true"></i></a></p>
                                 <button class="btn btn-primary" data-dismiss="modal"><i class="fas fa-times fa-fw"></i> Cerrar</button>
                             </div>
                         </div>
@@ -319,7 +364,7 @@
         </div>
     </div>
 
-    <div class="portfolio-modal modal fade" id="modalProjectSubmarine" tabindex="-1" role="dialog" aria-labelledby="modalProjectSubmarineLabel" aria-hidden="true">
+    <div class="portfolio-modal modal fade" id="modalProjectWorkspace" tabindex="-1" role="dialog" aria-labelledby="modalProjectWorkspaceLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <button class="close" type="button" data-dismiss="modal" aria-label="Cerrar">
@@ -329,14 +374,66 @@
                     <div class="container">
                         <div class="row justify-content-center">
                             <div class="col-lg-8">
-                                <h2 class="portfolio-modal-title text-secondary mb-0" id="modalProjectSubmarineLabel">Experiencia educativa submarina</h2>
+                                <h2 class="portfolio-modal-title text-secondary mb-0" id="modalProjectWorkspaceLabel">SivarSys Workspace</h2>
                                 <div class="divider-custom">
                                     <div class="divider-custom-line"></div>
                                     <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
                                     <div class="divider-custom-line"></div>
                                 </div>
-                                <img class="img-fluid rounded mb-4" src="assets/img/portfolio/submarine.png" alt="Ilustración submarina para plataforma educativa" loading="lazy">
-                                <p class="mb-4">Storytelling visual apoyado en ilustraciones SVG, animaciones sutiles y navegación guiada para explicar conceptos científicos a públicos jóvenes. El proyecto define guías de color, iconografía y componentes reutilizables.</p>
+                                <div class="project-gallery mb-4" role="region" aria-roledescription="carrusel" aria-label="Capturas de SivarSys Workspace">
+                                    <div id="galleryWorkspace" class="carousel slide" data-interval="false" data-touch="true">
+                                        <div class="carousel-inner">
+                                            <div class="carousel-item active" role="group" aria-roledescription="diapositiva" aria-label="1 de 5">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/workspace.jpg" alt="Panel general de SivaTickets con indicadores de soporte" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Dashboard · Resumen del soporte</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="2 de 5">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/workspace-tickets.jpg" alt="Lista de tickets con filtros de estado, prioridad y asignación" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Tickets · Gestión y seguimiento</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="3 de 5">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/workspace-chat.jpg" alt="Chat por departamento para la comunicación del equipo" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Chat · Colaboración en tiempo real</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="4 de 5">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/workspace-tareas.jpg" alt="Lista de tareas personales y seguimiento de compromisos" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Tareas · Organización personal</figcaption>
+                                                </figure>
+                                            </div>
+                                            <div class="carousel-item" role="group" aria-roledescription="diapositiva" aria-label="5 de 5">
+                                                <figure class="mb-0">
+                                                    <img class="project-gallery-image" src="assets/img/portfolio/workspace-notas.jpg" alt="Editor de notas con formato y clasificación" loading="eager">
+                                                    <figcaption class="project-capture-caption py-3 px-3">Notas · Editor y clasificación</figcaption>
+                                                </figure>
+                                            </div>
+                                        </div>
+                                        <div class="project-gallery-nav">
+                                            <button class="project-gallery-arrow" type="button" data-target="#galleryWorkspace" data-slide="prev" aria-label="Imagen anterior"><span aria-hidden="true">&#8592;</span></button>
+                                            <div class="carousel-indicators project-gallery-indicators">
+                                                <button type="button" data-target="#galleryWorkspace" data-slide-to="0" class="active" aria-label="Ver imagen 1: Dashboard · Resumen del soporte"></button>
+                                                <button type="button" data-target="#galleryWorkspace" data-slide-to="1" class="" aria-label="Ver imagen 2: Tickets · Gestión y seguimiento"></button>
+                                                <button type="button" data-target="#galleryWorkspace" data-slide-to="2" class="" aria-label="Ver imagen 3: Chat · Colaboración en tiempo real"></button>
+                                                <button type="button" data-target="#galleryWorkspace" data-slide-to="3" class="" aria-label="Ver imagen 4: Tareas · Organización personal"></button>
+                                                <button type="button" data-target="#galleryWorkspace" data-slide-to="4" class="" aria-label="Ver imagen 5: Notas · Editor y clasificación"></button>
+                                            </div>
+                                            <button class="project-gallery-arrow" type="button" data-target="#galleryWorkspace" data-slide="next" aria-label="Imagen siguiente"><span aria-hidden="true">&#8594;</span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="mb-4">Plataforma web que desarrollé para centralizar el soporte TI y la colaboración de equipos. SivaTickets reúne tickets, conversaciones, tareas y notas en un espacio de trabajo con acceso por empresa y permisos por rol.</p>
+                                <ul class="list-unstyled text-left mb-4 case-details">
+                                    <li><strong>Tecnologías:</strong> Vue, TypeScript, Node.js, Fastify y PostgreSQL.</li>
+                                    <li><strong>Funciones:</strong> Gestión de tickets, chat en tiempo real, tareas, notas y administración de usuarios.</li>
+                                    <li><strong>Mi participación:</strong> Diseño y desarrollo de la aplicación web y su API.</li>
+                                </ul>
+                                <p class="mb-4"><a class="btn btn-outline-primary" href="https://workspace.sivarsys.me/" target="_blank" rel="noopener noreferrer">Visitar workspace.sivarsys.me <i class="fas fa-external-link-alt ml-1" aria-hidden="true"></i></a></p>
                                 <button class="btn btn-primary" data-dismiss="modal"><i class="fas fa-times fa-fw"></i> Cerrar</button>
                             </div>
                         </div>
