@@ -5,7 +5,7 @@
     */
     (function($) {
     "use strict"; // Start of use strict
-  
+
     // Smooth scrolling using jQuery easing
     $('a.js-scroll-trigger[href*="#"]:not([href="#"])').click(function() {
       if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
@@ -149,6 +149,78 @@
   })();
 
   (function() {
+    var animation = document.getElementById('skillsAnimation');
+    if (!animation) { return; }
+
+    var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var section = document.getElementById('skills');
+    var anvil = animation.parentElement;
+    var entrance = null;
+    var entranceShown = false;
+    var visible = false;
+    animation.muted = true;
+
+    var syncPlayback = function() {
+      if (visible && !document.hidden && !motionPreference.matches) {
+        var playback = animation.play();
+        if (playback) { playback.catch(function() {}); }
+      } else {
+        animation.pause();
+      }
+    };
+
+    var cancelEntrance = function() {
+      if (entrance) { entrance.cancel(); entrance = null; }
+      anvil.classList.remove('is-entering');
+    };
+    var showEntrance = function() {
+      if (entranceShown || motionPreference.matches || !anvil.animate) { return; }
+      entranceShown = true;
+      var sectionBounds = section.getBoundingClientRect();
+      var bounds = anvil.getBoundingClientRect();
+      var size = Math.min(280, sectionBounds.width * 0.55);
+      var scale = size / bounds.width;
+      var x = sectionBounds.left + sectionBounds.width / 2 - (bounds.left + bounds.width / 2);
+      var y = sectionBounds.top + sectionBounds.height / 2 - (bounds.top + bounds.height / 2);
+      var centered = 'translate(' + x + 'px, ' + y + 'px) scale(' + scale + ')';
+      anvil.classList.add('is-entering');
+      animation.currentTime = 0;
+      entrance = anvil.animate([
+        { transform: centered, opacity: 0, offset: 0 },
+        { transform: centered, opacity: 1, offset: 0.15 },
+        { transform: centered, opacity: 1, offset: 0.45 },
+        { transform: 'translate(0, 0) scale(1)', opacity: 1, offset: 1 }
+      ], { duration: 3200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      entrance.onfinish = cancelEntrance;
+    };
+    document.addEventListener('visibilitychange', syncPlayback);
+    window.addEventListener('resize', cancelEntrance);
+    motionPreference.addEventListener('change', function() {
+      cancelEntrance();
+      syncPlayback();
+    });
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) { showEntrance(); }
+        syncPlayback();
+      }, { threshold: 0.5 });
+      // Observe the fixed layout slot, so the moving video cannot retrigger itself.
+      observer.observe(section.querySelector('.tools-heading'));
+      var sectionObserver = new IntersectionObserver(function(entries) {
+        if (!entries[0].isIntersecting) {
+          cancelEntrance();
+          entranceShown = false;
+        }
+      });
+      sectionObserver.observe(section);
+    } else {
+      visible = true;
+    }
+    syncPlayback();
+  })();
+
+  (function() {
     var contactForm = document.getElementById('contactForm');
     if (!contactForm) {
       return;
@@ -156,7 +228,38 @@
 
     var alertBox = document.getElementById('contactAlert');
     var submitButton = contactForm.querySelector('button[type="submit"]');
+    var privacyCheck = document.getElementById('privacyCheck');
+    var updateConsentValidity = function() {
+      privacyCheck.setCustomValidity(privacyCheck.checked ? '' : 'Debes aceptar que te contacten para enviar el mensaje.');
+    };
+    privacyCheck.addEventListener('change', updateConsentValidity);
+    updateConsentValidity();
     var endpoint = 'https://formsubmit.co/ajax/GabrielChul@Outlook.com';
+    var servicesSummary = document.getElementById('servicesSummary');
+    var serviceOptions = contactForm.querySelectorAll('#servicesModal input[type="checkbox"]');
+
+    var updateServicesSummary = function() {
+      var selected = Array.prototype.filter.call(serviceOptions, function(option) {
+        return option.checked;
+      }).map(function(option) { return option.value; });
+      servicesSummary.textContent = selected.length ? selected.join(', ') : 'Agrega los servicios que necesitas';
+      document.getElementById('servicesCount').textContent = selected.length;
+      document.getElementById('servicesCount').setAttribute('aria-label', selected.length + ' servicios seleccionados');
+    };
+
+    Array.prototype.forEach.call(serviceOptions, function(option) {
+      option.addEventListener('change', updateServicesSummary);
+    });
+    var paymentMenu = document.getElementById('paymentMenu');
+    var paymentOptions = contactForm.querySelectorAll('input[name="modalidad_de_pago"]');
+    Array.prototype.forEach.call(paymentOptions, function(option) {
+      option.addEventListener('invalid', function() { paymentMenu.open = true; });
+      option.addEventListener('change', function() {
+        document.getElementById('paymentSummary').textContent = contactForm.querySelector('label[for="' + option.id + '"]').textContent;
+        paymentMenu.open = false;
+        $('#servicesModal').modal('show');
+      });
+    });
 
     var showAlert = function(message, type) {
       if (!alertBox) {
@@ -169,6 +272,11 @@
 
     contactForm.addEventListener('submit', function(event) {
       event.preventDefault();
+
+      updateConsentValidity();
+      if (!contactForm.reportValidity()) {
+        return;
+      }
 
       if (!submitButton) {
         return;
@@ -203,6 +311,9 @@
         return response.json();
       }).then(function() {
         contactForm.reset();
+        updateConsentValidity();
+        updateServicesSummary();
+        document.getElementById('paymentSummary').textContent = 'Selecciona una opción';
         submitButton.textContent = 'Enviado ✔';
         showAlert('¡Gracias! Tu mensaje se envió correctamente. Revisaré lo que me compartiste.', 'success');
       }).catch(function() {
@@ -216,4 +327,3 @@
       });
     });
   })();
-  
